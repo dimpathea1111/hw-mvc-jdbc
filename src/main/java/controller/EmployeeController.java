@@ -24,8 +24,32 @@ public class EmployeeController {
         view.displayEmployeeResponse(response, "Create Employee");
     }
 
-
+///
     public void update(){
+        try {
+
+            Long id = view.inputId();
+
+            EmployeeCreateRequest request =
+                    view.createEmployee();
+
+            EmployeeResponse response =
+                    service.updateEmployee(
+                            id,
+                            request
+                    );
+
+            view.displayEmployeeResponse(
+                    response,
+                    "Updated Employee"
+            );
+
+        } catch (EmployeeException e) {
+
+            System.out.println(
+                    "Info: " + e.getMessage()
+            );
+        }
     }
 
     public void getAll(){
@@ -41,7 +65,26 @@ public class EmployeeController {
         view.displayEmployeeResponse(response, "Employee Details");
     }
 
-    public void delete(){}
+    ///
+    public void delete(){
+
+        try {
+
+            Long id = view.inputId();
+
+            service.deleteEmployee(id);
+
+            System.out.println(
+                    "Employee deleted successfully."
+            );
+
+        } catch (EmployeeException e) {
+
+            System.out.println(
+                    "Info: " + e.getMessage()
+            );
+        }
+    }
 
     public void start(){
         while(true){

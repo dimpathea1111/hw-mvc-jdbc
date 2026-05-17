@@ -71,4 +71,61 @@ public class EmployeeServiceImpl implements EmployeeService {
                         )
                 );
     }
+
+    @Override
+    public EmployeeResponse updateEmployee(Long id, EmployeeCreateRequest request) throws EmployeeException {
+
+        Employee employee = repository.findAll()
+                .stream()
+                .filter(emp -> emp.getId().equals(id))
+                .findFirst()
+                .orElseThrow(
+                        () -> new EmployeeException(
+                                "Employee Not Found"
+                        )
+                );
+
+        employee.setFirstName(
+                request.firstName()
+        );
+
+        employee.setLastName(
+                request.lastName()
+        );
+
+        employee.setSalary(
+                request.salary()
+        );
+
+        employee.setHireDate(
+                request.hireDate()
+        );
+
+        Employee updatedEmployee =
+                repository.update(employee);
+
+        return mapper.toEmployeeRespone(
+                updatedEmployee
+        );
+    }
+
+    @Override
+    public void deleteEmployee(Long id) throws EmployeeException {
+
+        Employee employee = repository.findAll()
+                .stream()
+                .filter(emp -> emp.getId().equals(id))
+                .findFirst()
+                .orElseThrow(
+                        () -> new EmployeeException(
+                                "Employee Not Found"
+                        )
+                );
+
+        repository.deleteById(
+                employee.getId()
+        );
+    }
+
+
 }

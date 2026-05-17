@@ -76,4 +76,91 @@ public class EmployeeRepository {
     }
 
 
+    /// /
+
+    public Employee update(Employee employee) {
+
+        String sql = """
+            UPDATE employees
+            SET first_name = ?,
+                last_name = ?,
+                salary = ?,
+                hire_date = ?
+            WHERE id = ?
+            RETURNING *;
+            """;
+
+        try (
+                Connection conn = DbConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, employee.getFirstName());
+            ps.setString(2, employee.getLastName());
+            ps.setDouble(3, employee.getSalary());
+            ps.setDate(4, Date.valueOf(employee.getHireDate()));
+            ps.setLong(5, employee.getId());
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                Employee updatedEmployee = new Employee();
+
+                updatedEmployee.setId(
+                        rs.getLong("id")
+                );
+
+                updatedEmployee.setFirstName(
+                        rs.getString("first_name")
+                );
+
+                updatedEmployee.setLastName(
+                        rs.getString("last_name")
+                );
+
+                updatedEmployee.setSalary(
+                        rs.getDouble("salary")
+                );
+
+                updatedEmployee.setHireDate(
+                        rs.getDate("hire_date").toLocalDate()
+                );
+
+                return updatedEmployee;
+            }
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+
+    public void deleteById(Long id) {
+
+        String sql = """
+            DELETE FROM employees
+            WHERE id = ?;
+            """;
+
+        try (
+                Connection conn = DbConnection.getConnection();
+                PreparedStatement ps = conn.prepareStatement(sql)
+        ) {
+
+            ps.setLong(1, id);
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(e);
+        }
+    }
+
+
+
+
 }

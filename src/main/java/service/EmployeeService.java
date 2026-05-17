@@ -42,4 +42,12 @@ public interface EmployeeService {
 
     EmployeeResponse getEmployeeById(Long id)
             throws EmployeeException;
+
+    ///
+
+    EmployeeResponse updateEmployee(
+            Long id , EmployeeCreateRequest request
+    ) throws  EmployeeException;
+
+    void deleteEmployee(Long id) throws  EmployeeException;
 }
